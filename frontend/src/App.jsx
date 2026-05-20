@@ -36,7 +36,30 @@ function App() {
     setTitle("")
     fetchTasks()
   }
+  const deleteTask = async(id) => {
+  await axios.delete(
+    `http://127.0.0.1:8000/api/single_task/${id}/`
+  )
 
+  fetchTasks()
+}
+const updateTask = async(id, oldTitle) => {
+
+  const newTitle = prompt("Update task", oldTitle)
+
+  if(!newTitle){
+    return
+  }
+
+  await axios.patch(
+    `http://127.0.0.1:8000/api/single_task/${id}/`,
+    {
+      title: newTitle
+    }
+  )
+
+  fetchTasks()
+}
   return (
     <div className="container">
 
@@ -66,9 +89,18 @@ function App() {
 
             <h3>{task.title}</h3>
 
-            <button className="delete-btn">
-              Delete
-            </button>
+          <button
+            className="delete-btn"
+            onClick={() => deleteTask(task.id)}
+          >
+            Delete
+          </button>
+          <button
+        className="update-btn"
+        onClick={() => updateTask(task.id, task.title)}
+      >
+        Update
+      </button>
 
           </div>
         ))
